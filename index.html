@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>The Blackheath Joinery Guild | Verified SE3 Directory</title>
+    <meta name="title" content="The Blackheath Joinery Guild | Verified SE3 Directory">
+    <meta name="description" content="Discover The Joinery Guild's most exclusive, top-rated bespoke carpenters and heritage joiners in Blackheath. Request free quotes for custom wardrobes and period woodwork.">
+    <meta name="keywords" content="Joinery Guild, Blackheath, SE3, carpentry, bespoke joinery, London carpenters, heritage joiners">
+
+    <!-- Open Graph / Facebook / WhatsApp (Social Media Links) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Blackheath Joinery Guild | Verified SE3 Directory">
+    <meta property="og:description" content="Discover The Joinery Guild's most exclusive, top-rated bespoke carpenters and heritage joiners. Request free quotes for custom crafted woodwork.">
+    <meta property="og:image" content="hero_carpentry.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="gold">G.</span> The Joinery Guild
+        </div>
+        <ul class="nav-links">
+            <li><a href="#directory">Directory</a></li>
+            <li><a href="#" onclick="openStandardsModal()">Our Standards</a></li>
+            <li><a href="#" class="btn btn-outline" onclick="openPartnerModal()">For Professionals</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Master Craftsmanship.<br> <span class="gold">Locally Sourced.</span></h1>
+            <p>Discover Blackheath's most exclusive bespoke carpenters, heritage joiners, and smart-home woodworkers. Vetted professionals for your period property.</p>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for bespoke kitchens, wardrobes, sash windows...">
+                <button id="searchBtn" class="btn btn-gold">Search Trades</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="directory" class="directory-section">
+        <div class="section-header">
+            <h2>Premium Joiners in Blackheath</h2>
+            <div class="filter-pills">
+                <button class="pill active">All</button>
+                <button class="pill">Wardrobes</button>
+                <button class="pill">Cabinets</button>
+                <button class="pill">Joinery</button>
+            </div>
+        </div>
+
+        <div class="grid-container" id="directoryGrid">
+            <!-- Cards will be dynamically injected here by JS -->
+        </div>
+    </main>
+
+    <!-- Standards Modal -->
+    <div id="standardsModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 style="font-size:1.8rem; margin-bottom: 1rem; color: var(--gold);">Our Vetting Standards</h3>
+            <p style="color: var(--text-primary); margin-bottom: 1rem;">We do not list just anyone. To be featured in the Blackheath Joinery Guild, craftsmen must meet strict criteria:</p>
+            <ul style="color: var(--text-secondary); margin-left: 1.5rem; line-height: 1.8;">
+                <li>Maintain a <strong style="color:white;">4.5+ star</strong> verified rating.</li>
+                <li>Carry specialized architectural or heritage joinery expertise.</li>
+                <li>Provide extensive public portfolios of previous work.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Partner Modal -->
+    <div id="partnerModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 style="font-size:1.8rem; margin-bottom: 1rem; color: var(--gold);">Partner Portal</h3>
+            <p style="color: var(--text-primary); margin-bottom: 1.5rem; line-height:1.6;">Are you a premium joiner in the SE3 area? Claim your business profile to manage leads and showcase your portfolio to high-net-worth clients.</p>
+            <button class="btn btn-gold w-100 close-modal-btn" style="margin-top: 10px;">Contact Directory Admin</button>
+        </div>
+    </div>
+
+    <!-- Lead Gen Modal -->
+    <div id="leadModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modalBizName" style="font-size:1.8rem; margin-bottom: 0.5rem; line-height: 1.1;">Request Quote</h3>
+            <p class="modal-subtext">Directly message this joiner to discuss your bespoke project.</p>
+            <form id="leadForm">
+                <input type="text" id="leadName" name="name" placeholder="Your Name" required>
+                <input type="email" id="leadEmail" name="email" placeholder="Email Address" required>
+                <input type="tel" id="leadPhone" name="phone" placeholder="Phone Number (Optional)">
+                <textarea id="leadProject" name="project_description" placeholder="Describe your project (e.g. Custom Victorian alcove wardrobes)..." rows="4" required></textarea>
+                <input type="hidden" id="leadJoiner" name="joiner_requested">
+                <button type="submit" id="submitLeadBtn" class="btn btn-gold w-100" style="margin-top: 10px;">Send Inquiry</button>
+            </form>
+            <div id="successMessage" class="hidden" style="color: var(--gold); text-align: center; margin-top:2rem; font-size:1.2rem;">
+                Your inquiry has been sent to the Joiner!<br><span style="font-size: 0.9rem; color:#999;">(They will contact you shortly)</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 The Blackheath Joinery Guild. <span class="gold">Excellence in every grain.</span></p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
